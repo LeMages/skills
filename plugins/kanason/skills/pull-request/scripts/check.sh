@@ -44,6 +44,18 @@ check_breaking() { # label, header, full text
   fi
 }
 
+check_test_section() { # description
+  local last section
+  last=$(printf '%s\n' "$1" | grep -E '^## ' | tail -n 1 | tr -d '\r')
+  if [ "$last" != "## Test" ]; then
+    fail "the last section of the description is not '## Test'"
+    return
+  fi
+  section=$(printf '%s\n' "$1" | sed -n '/^## Test[[:space:]]*$/,$p')
+  printf '%s\n' "$section" | grep -qE '^- \[[ xX]\] .+' ||
+    fail "the 'Test' section has no checkbox"
+}
+
 git rev-parse --verify --quiet "$base" >/dev/null || {
   echo "ERROR: $base not found. Run 'git fetch origin' first." >&2
   exit 2
@@ -71,6 +83,7 @@ check_header "title" "$title"
 check_text "title" "$title"
 check_text "description" "$body"
 check_breaking "title" "$title" "$body"
+check_test_section "$body"
 
 git merge-base --is-ancestor "$base" HEAD ||
   echo "WARNING: $base has commits that are not in this branch"

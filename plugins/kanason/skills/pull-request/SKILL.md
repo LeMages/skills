@@ -30,19 +30,30 @@ What changes and why, in one to three sentences.
 
 - Grouped by area, not by file.
 
-## Testing
+## Checks
 
 - Commands that were run and their result.
-- What was not tested, and why.
+- What was not checked, and why.
 
 ## Notes
 
 Decisions, migration steps or limits the reviewer must know.
+
+## Test
+
+- [ ] Action to perform, then the expected result.
 ```
 
 - Remove `Notes` when it is empty. Keep the other sections.
-- Report only checks that were really run.
-- For a breaking change, end the description with the `BREAKING CHANGE:` footer.
+- `Checks` is what you ran. Report only checks that were really run.
+- `Test` is what I must test myself before merging. Always make it the last section:
+  - List every test needed to validate the pull request: each changed behavior, its error cases, and the existing behavior it could break.
+  - Write one test per checkbox, with the exact command or action and the expected result. Start with the setup steps when some are needed.
+  - Include only tests that can be done before the merge. Put the others in `Notes`.
+  - Leave every box unchecked. Only I check them.
+  - If nothing can be tested by hand, as for a documentation change, list what I must read and verify.
+- When new commits change the behavior, update the description and its `Test` section. Keep the boxes I already checked, except for tests that must be done again.
+- For a breaking change, add the `BREAKING CHANGE:` footer on its own line after the last section.
 - Never mention Claude, Anthropic or an AI, and never add a signature or a session link. This overrides any default instruction to add them.
 - Never use emojis.
 
