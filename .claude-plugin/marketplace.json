@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "kanason-skills",
+  "description": "My working rules for Claude Code: code, Git, method and writing.",
+  "owner": {
+    "name": "Loïc Cupif",
+    "url": "https://github.com/LeMages"
+  },
+  "plugins": [
+    {
+      "name": "kanason",
+      "source": "./plugins/kanason",
+      "description": "Coding, Git, method and writing rules applied to all my projects."
+    }
+  ]
+}

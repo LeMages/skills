@@ -1,0 +1,10 @@
+{
+  "name": "kanason",
+  "description": "Coding, Git, method and writing rules applied to all my projects.",
+  "author": {
+    "name": "Loïc Cupif",
+    "url": "https://github.com/LeMages"
+  },
+  "repository": "https://github.com/LeMages/skills",
+  "license": "MIT"
+}
