@@ -13,11 +13,15 @@ Work on a branch that was created from an up-to-date `dev`:
 
 ```
 git fetch origin
+```
+
+```
 git switch -c <type>/<short-description> --no-track origin/dev
 ```
 
 - Name it with a type from the table below and a short kebab-case description: `feat/user-login`, `fix/csv-encoding`.
 - If the current branch is `dev`, `staging`, `main`, or an automatically named branch, create a new branch as above before committing.
+- To continue unfinished work, switch to its existing branch instead of creating another one.
 - If uncommitted changes prevent the switch, stop and ask. Never discard or stash them without agreement.
 - If `origin/dev` does not exist, stop and ask. Never use another base.
 

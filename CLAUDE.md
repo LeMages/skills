@@ -17,17 +17,22 @@ Claude Code plugin marketplace that holds my working rules. The scope, decisions
 
 - English: skills, code, comments, commits, pull requests, README.
 - French, in the first person: scoping notes and reports in `docs/`.
+- One command per code block, in files, pull requests and answers.
 
 ## Repository rules
 
 - This repository is public. Never add confidential information, personal data, or details from my other projects.
 - One skill covers one topic, in `plugins/kanason/skills/<name>/SKILL.md`. A rule is detailed in one skill only.
 - Write imperative, verifiable instructions. Remove any rule that cannot be checked.
+- Update the skill table of the `README.md` when a skill is added or changes its role.
 - Do not add a `version` field to `plugin.json` or `marketplace.json`: it would block updates until changed.
 
 ## Check before opening a pull request
 
 ```
 claude plugin validate .
+```
+
+```
 claude plugin validate plugins/kanason
 ```

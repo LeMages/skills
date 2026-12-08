@@ -25,12 +25,10 @@ typeCheckingMode = "strict"
 
 Run these commands after the last edit. All must pass with no error:
 
-```
-uv run ruff check --fix .
-uv run ruff format .
-uv run pyright
-uv run pytest
-```
+1. `uv run ruff check --fix .`
+2. `uv run ruff format .`
+3. `uv run pyright`
+4. `uv run pytest`
 
 If a library is badly typed, silence the precise rule on the precise line, with the reason: `# pyright: ignore[reportUnknownMemberType]  # untyped library`. Never relax strict mode for the whole project.
 
