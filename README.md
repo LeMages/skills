@@ -16,9 +16,17 @@ This enables the plugin in all projects on the machine. To receive updates autom
 
 For cloud sessions, add this repository as a marketplace at [claude.ai/customize/plugins](https://claude.ai/customize/plugins), then add the `kanason` plugin. It also syncs to Claude Code in the terminal, so use only one of the two methods on a given machine.
 
-## Status
+## Skills
 
-The foundation is in place and the skills are being added phase by phase. The plan is in [docs/cadrage.md](docs/cadrage.md) (in French).
+| Skill | Role | Trigger |
+|---|---|---|
+| `/kanason:init` | Add my rules, settings and contribution notice to a project | Manual |
+| `/kanason:commit` | Create branches and commits | Automatic |
+| `/kanason:pull-request` | Check a branch and open its pull request to `dev` | Automatic |
+
+To set up a project, open Claude Code in its repository and run `/kanason:init`. The repository needs a `dev` branch on GitHub.
+
+More skills are added phase by phase. The plan is in [docs/cadrage.md](docs/cadrage.md) (in French).
 
 ## Contributing
 

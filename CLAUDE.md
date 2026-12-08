@@ -6,7 +6,7 @@ Claude Code plugin marketplace that holds my working rules. The scope, decisions
 
 - Always start from an up-to-date `dev`: run `git fetch origin`, then `git switch -c <type>/<short-description> --no-track origin/dev`.
 - If the session starts on another branch, such as an automatically created one, switch to a new branch that follows this rule before changing anything.
-- Use Conventional Commits types for branch names and commits: `feat`, `fix`, `docs`, `refactor`, `test`, `ci`, `chore`.
+- Use Conventional Commits types for branch names and commits: `feat`, `fix`, `perf`, `refactor`, `docs`, `test`, `build`, `ci`, `chore`.
 - Commit and push on the working branch only. Never push to `dev`, `staging` or `main`.
 - Open pull requests to `dev` only.
 - Never approve or merge a pull request, and never enable auto-merge.
