@@ -34,11 +34,9 @@ allow_attributes_without_reason = "deny"
 
 Run these commands after the last edit. All must pass with no warning:
 
-```
-cargo fmt --all
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
-```
+1. `cargo fmt --all`
+2. `cargo clippy --workspace --all-targets -- -D warnings`
+3. `cargo test --workspace`
 
 Silence a lint on one line or one function only, with its reason: `#[expect(clippy::too_many_arguments, reason = "...")]`.
 
