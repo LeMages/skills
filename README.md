@@ -23,6 +23,11 @@ For cloud sessions, add this repository as a marketplace at [claude.ai/customize
 | `/kanason:init` | Add my rules, settings and contribution notice to a project | Manual |
 | `/kanason:commit` | Create branches and commits | Automatic |
 | `/kanason:pull-request` | Check a branch and open its pull request to `dev` | Automatic |
+| `/kanason:python` | Python tooling, structure, typing, validation, errors and tests | Automatic |
+| `/kanason:rust` | Rust tooling, structure, validation, errors and tests | Automatic |
+| `/kanason:vue` | Vue components, forms, responsive layout and wireframes | Automatic |
+| `/kanason:sql` | Tables, migrations and queries for PostgreSQL and SQLite | Automatic |
+| `/kanason:api` | API layers, and common response and error format between services | Automatic |
 
 To set up a project, open Claude Code in its repository and run `/kanason:init`. The repository needs a `dev` branch on GitHub.
 
