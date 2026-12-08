@@ -238,3 +238,9 @@ Le texte d'origine de cette note ne change plus. Si une mise à jour le contredi
 
 - **Décision d'origine** : aucune.
 - **Nouvelle décision** : une seule commande par bloc de code, pour que le bouton copier ne copie qu'une commande.
+
+### 8 décembre 2026 : cadrage en conversation (phase 3)
+
+- **Décision d'origine** : `cadrage` est un skill manuel, lancé dans un repo existant.
+- **Problème constaté** : je fais mes notes de cadrage en conversation, avant de créer le repo.
+- **Nouvelle décision** : `cadrage` se déclenche automatiquement et fonctionne sans repo. Il donne la note, puis les commandes qui créent le repo, les branches et les règles de protection.

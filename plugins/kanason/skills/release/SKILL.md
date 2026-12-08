@@ -20,6 +20,7 @@ If the project has no version system, go to "Set up". Otherwise, go to "Prepare"
 4. Keep the tags as the only source of the version. Never commit a version number back to a branch. If the project builds a file, a package or an image, put a fixed `0.0.0` in the repository, and write the version of the new tag during the build, in the release workflow.
 5. Check the result with the simulation below.
 6. Add a short `Releases` section to the README, then open the pull request with the `pull-request` skill.
+7. Give me the next command, when the project has a scoping note: `/kanason:livrer-phase 1`.
 
 ## Prepare
 
