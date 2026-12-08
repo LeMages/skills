@@ -46,3 +46,4 @@ New files do not need an agreement.
 1. Check that `.claude/settings.json` is valid JSON and that `git check-ignore CLAUDE.md .claude/settings.json` prints nothing.
 2. Commit with the `commit` skill, then open the pull request with the `pull-request` skill.
 3. Remind me that the settings apply to new sessions only, and that `dev`, `staging` and `main` must also be protected on GitHub. Link to <https://github.com/LeMages/skills/blob/main/.github/rulesets/protected-branches.json>.
+4. Give me the next command: `/kanason:cadrage` if the project has no scoping note, otherwise `/kanason:release` if it has no version system.
