@@ -95,10 +95,11 @@ Deux limites à connaître :
 | `commit` | Découper les changements et rédiger les commits | Automatique |
 | `pull-request` | Vérifier la branche, rédiger et ouvrir la PR vers `dev` | Automatique |
 | `release` | Configurer le versioning et préparer une mise en production, sans la lancer | Manuel |
-| `python` | Outils, typage, structure, erreurs, tests | Fichiers Python |
-| `rust` | Structure, erreurs, documentation, clippy, tests | Fichiers Rust |
-| `vue` | Composants, appels au backend, organisation | Fichiers Vue |
-| `sql` | Schémas, migrations, requêtes | Fichiers SQL |
+| `python` | Outils, structure, typage, validation, erreurs, tests | Automatique |
+| `rust` | Outils, structure, validation, erreurs, tests | Automatique |
+| `vue` | Composants, formulaires, responsive, respect du wireframe | Automatique |
+| `sql` | Tables, migrations, requêtes, pour PostgreSQL et SQLite | Automatique |
+| `api` | Séparation des routes, de la logique et du SQL, format commun des réponses et des erreurs (`retCode`, `retMsg`) | Automatique |
 | `cadrage` | Produire une note de cadrage après discussion | Manuel |
 | `diagnostic` | Analyser un problème et proposer des options sans rien modifier | Manuel |
 | `livrer-phase` | Réaliser une phase d'une note, de la branche à la PR | Manuel |
@@ -180,9 +181,11 @@ Skills `commit`, `pull-request` et `init`, avec les modèles de fichiers.
 
 ### Phase 2 : langages
 
-Skills `python`, `rust`, `vue` et `sql`.
+Skills `python`, `rust`, `vue`, `sql` et `api`.
 
-**Terminé quand** : chaque skill se charge sur les bons fichiers, et une petite tâche par langage respecte ses règles.
+Ces skills se déclenchent d'après leur description et non d'après le type de fichier. Claude peut ainsi les charger avant de créer le premier fichier d'un projet, et appliquer `sql` aux requêtes écrites dans du Python ou du Rust.
+
+**Terminé quand** : chaque skill se charge au bon moment, et une petite tâche par langage respecte ses règles.
 
 ### Phase 3 : méthode et rédaction
 
@@ -198,14 +201,46 @@ Passage de `init` sur mes projets actifs et suppression des anciennes règles en
 
 ### Plus tard : le reste de ma stack
 
-Une fois les phases 0 à 4 en place et éprouvées, j'ajoute des skills pour les autres outils que j'utilise : PostgreSQL, Docker, etc. La liste exacte sera fixée à ce moment-là. Chaque skill fera l'objet d'une PR.
+Une fois les phases 0 à 4 en place et éprouvées, j'ajoute des skills pour les autres outils que j'utilise : PostgreSQL (fonctions, triggers, vues matérialisées, index avancés), Docker, etc. La liste exacte sera fixée à ce moment-là. Chaque skill fera l'objet d'une PR.
 
 ## 11. Risques
 
 | Risque | Réponse |
 |---|---|
-| Un skill ne se charge pas au bon moment | Description précise, filtre par type de fichier, test en fin de phase |
+| Un skill ne se charge pas au bon moment | Description précise, test en fin de phase |
 | Une session cloud crée sa propre branche au nom de Claude | Règle dans le `CLAUDE.md`, et test explicite en phase 1 |
 | Les règles du plugin et d'un projet se contredisent | Le `CLAUDE.md` du projet est prioritaire, et l'écart doit y être écrit |
 | Trop de règles, donc des règles ignorées | Skills courts, suppression de toute règle non vérifiable |
 | Rulesets indisponibles sur un repo privé | Ils exigent GitHub Pro pour les repos privés ; sinon, seuls les réglages du projet protègent les branches |
+
+## Mises à jour
+
+Le texte d'origine de cette note ne change plus. Si une mise à jour le contredit, c'est elle qui s'applique.
+
+### 8 décembre 2026 : README toujours à jour (phase 3)
+
+- **Décision d'origine** : le skill `documentation` suffit à gérer le README.
+- **Problème constaté** : pendant les tests de la phase 2, un site a été créé sans que son README soit rempli.
+- **Nouvelle décision** : la règle figure aussi dans le `CLAUDE.md` généré par `init`, toujours actif, et elle est contrôlée par `pull-request`.
+
+### 8 décembre 2026 : rapport à la demande (phase 3)
+
+- **Décision d'origine** : le skill `rapport` se déclenche automatiquement.
+- **Problème constaté** : la PR contient déjà l'essentiel, donc un rapport à chaque phase ferait doublon.
+- **Nouvelle décision** : un rapport n'est rédigé que si je le demande.
+
+### 8 décembre 2026 : notes de cadrage (phase 3)
+
+- **Décision d'origine** : aucune règle sur l'évolution d'une note.
+- **Nouvelle décision** : les objectifs et les critères ne changent jamais. Un choix technique ne change qu'avec mon accord, par une mise à jour en fin de note. Un tableau d'avancement liste les étapes de chaque phase, pour savoir où reprendre.
+
+### 8 décembre 2026 : blocs de code (phase 3)
+
+- **Décision d'origine** : aucune.
+- **Nouvelle décision** : une seule commande par bloc de code, pour que le bouton copier ne copie qu'une commande.
+
+### 8 décembre 2026 : cadrage en conversation (phase 3)
+
+- **Décision d'origine** : `cadrage` est un skill manuel, lancé dans un repo existant.
+- **Problème constaté** : je fais mes notes de cadrage en conversation, avant de créer le repo.
+- **Nouvelle décision** : `cadrage` se déclenche automatiquement et fonctionne sans repo. Il donne la note, puis les commandes qui créent le repo, les branches et les règles de protection.

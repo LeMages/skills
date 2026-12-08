@@ -11,9 +11,10 @@ Branch and commit rules are in the `commit` skill. Apply them first.
 
 1. Commit everything that belongs to the task. `git status` must be clean.
 2. Run the checks listed in the project's `CLAUDE.md`. If one fails, fix it or stop and report it. Never open a pull request that hides a failure.
-3. Run `git fetch origin`, then read `git log origin/dev..HEAD` and `git diff origin/dev...HEAD`.
-4. If `dev` has moved and the branch is not pushed yet, run `git rebase origin/dev`, then run the checks again. If the branch is already pushed, do not rewrite it. Report any conflict.
-5. If the branch mixes unrelated changes, stop and propose a split.
+3. Check the README: if the branch changes a command, an environment variable, a port, a requirement, a visible feature or the structure, it must be up to date. If it is not, update it with the `documentation` skill.
+4. Run `git fetch origin`, then read `git log origin/dev..HEAD` and `git diff origin/dev...HEAD`.
+5. If `dev` has moved and the branch is not pushed yet, run `git rebase origin/dev`, then run the checks again. If the branch is already pushed, do not rewrite it. Report any conflict.
+6. If the branch mixes unrelated changes, stop and propose a split.
 
 ## 2. Write it
 
@@ -44,6 +45,7 @@ Decisions, migration steps or limits the reviewer must know.
 - [ ] Action to perform, then the expected result.
 ```
 
+- Put one command per code block.
 - Remove `Notes` when it is empty. Keep the other sections.
 - `Checks` is what you ran. Report only checks that were really run.
 - `Test` is what I must test myself before merging. Always make it the last section:

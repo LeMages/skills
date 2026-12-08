@@ -23,12 +23,14 @@ These rules always apply. The `kanason` plugin details them: <https://github.com
 - Ask when a decision is missing. Never guess a product or architecture choice.
 - Fail early with a clear error. Never hide a failure behind a default value.
 - Report only checks that were really run.
+- Update the `README.md` in the same pull request when a command, an environment variable, a port, a requirement, a visible feature or the structure changes. A new project gets a complete README with its first code.
 - Never read, print or commit secrets.
 
 ### Writing
 
 - English: code, comments, commits, pull requests and README.
 - French, in the first person as if I wrote them: scoping notes and reports.
+- One command per code block, in files, pull requests and answers, so that the copy button copies one command.
 - No emojis anywhere, except if the product itself displays them.
 
 ## Project
