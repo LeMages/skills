@@ -95,10 +95,11 @@ Deux limites à connaître :
 | `commit` | Découper les changements et rédiger les commits | Automatique |
 | `pull-request` | Vérifier la branche, rédiger et ouvrir la PR vers `dev` | Automatique |
 | `release` | Configurer le versioning et préparer une mise en production, sans la lancer | Manuel |
-| `python` | Outils, typage, structure, erreurs, tests | Fichiers Python |
-| `rust` | Structure, erreurs, documentation, clippy, tests | Fichiers Rust |
-| `vue` | Composants, appels au backend, organisation | Fichiers Vue |
-| `sql` | Schémas, migrations, requêtes | Fichiers SQL |
+| `python` | Outils, structure, typage, validation, erreurs, tests | Automatique |
+| `rust` | Outils, structure, validation, erreurs, tests | Automatique |
+| `vue` | Composants, formulaires, responsive, respect du wireframe | Automatique |
+| `sql` | Tables, migrations, requêtes, pour PostgreSQL et SQLite | Automatique |
+| `api` | Format commun des réponses et des erreurs entre services (`retCode`, `retMsg`) | Automatique |
 | `cadrage` | Produire une note de cadrage après discussion | Manuel |
 | `diagnostic` | Analyser un problème et proposer des options sans rien modifier | Manuel |
 | `livrer-phase` | Réaliser une phase d'une note, de la branche à la PR | Manuel |
@@ -180,9 +181,11 @@ Skills `commit`, `pull-request` et `init`, avec les modèles de fichiers.
 
 ### Phase 2 : langages
 
-Skills `python`, `rust`, `vue` et `sql`.
+Skills `python`, `rust`, `vue`, `sql` et `api`.
 
-**Terminé quand** : chaque skill se charge sur les bons fichiers, et une petite tâche par langage respecte ses règles.
+Ces skills se déclenchent d'après leur description et non d'après le type de fichier. Claude peut ainsi les charger avant de créer le premier fichier d'un projet, et appliquer `sql` aux requêtes écrites dans du Python ou du Rust.
+
+**Terminé quand** : chaque skill se charge au bon moment, et une petite tâche par langage respecte ses règles.
 
 ### Phase 3 : méthode et rédaction
 
@@ -198,13 +201,13 @@ Passage de `init` sur mes projets actifs et suppression des anciennes règles en
 
 ### Plus tard : le reste de ma stack
 
-Une fois les phases 0 à 4 en place et éprouvées, j'ajoute des skills pour les autres outils que j'utilise : PostgreSQL, Docker, etc. La liste exacte sera fixée à ce moment-là. Chaque skill fera l'objet d'une PR.
+Une fois les phases 0 à 4 en place et éprouvées, j'ajoute des skills pour les autres outils que j'utilise : PostgreSQL (fonctions, triggers, vues matérialisées, index avancés), Docker, etc. La liste exacte sera fixée à ce moment-là. Chaque skill fera l'objet d'une PR.
 
 ## 11. Risques
 
 | Risque | Réponse |
 |---|---|
-| Un skill ne se charge pas au bon moment | Description précise, filtre par type de fichier, test en fin de phase |
+| Un skill ne se charge pas au bon moment | Description précise, test en fin de phase |
 | Une session cloud crée sa propre branche au nom de Claude | Règle dans le `CLAUDE.md`, et test explicite en phase 1 |
 | Les règles du plugin et d'un projet se contredisent | Le `CLAUDE.md` du projet est prioritaire, et l'écart doit y être écrit |
 | Trop de règles, donc des règles ignorées | Skills courts, suppression de toute règle non vérifiable |
