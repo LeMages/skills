@@ -212,3 +212,29 @@ Une fois les phases 0 à 4 en place et éprouvées, j'ajoute des skills pour les
 | Les règles du plugin et d'un projet se contredisent | Le `CLAUDE.md` du projet est prioritaire, et l'écart doit y être écrit |
 | Trop de règles, donc des règles ignorées | Skills courts, suppression de toute règle non vérifiable |
 | Rulesets indisponibles sur un repo privé | Ils exigent GitHub Pro pour les repos privés ; sinon, seuls les réglages du projet protègent les branches |
+
+## Mises à jour
+
+Le texte d'origine de cette note ne change plus. Si une mise à jour le contredit, c'est elle qui s'applique.
+
+### 8 décembre 2026 : README toujours à jour (phase 3)
+
+- **Décision d'origine** : le skill `documentation` suffit à gérer le README.
+- **Problème constaté** : pendant les tests de la phase 2, un site a été créé sans que son README soit rempli.
+- **Nouvelle décision** : la règle figure aussi dans le `CLAUDE.md` généré par `init`, toujours actif, et elle est contrôlée par `pull-request`.
+
+### 8 décembre 2026 : rapport à la demande (phase 3)
+
+- **Décision d'origine** : le skill `rapport` se déclenche automatiquement.
+- **Problème constaté** : la PR contient déjà l'essentiel, donc un rapport à chaque phase ferait doublon.
+- **Nouvelle décision** : un rapport n'est rédigé que si je le demande.
+
+### 8 décembre 2026 : notes de cadrage (phase 3)
+
+- **Décision d'origine** : aucune règle sur l'évolution d'une note.
+- **Nouvelle décision** : les objectifs et les critères ne changent jamais. Un choix technique ne change qu'avec mon accord, par une mise à jour en fin de note. Un tableau d'avancement liste les étapes de chaque phase, pour savoir où reprendre.
+
+### 8 décembre 2026 : blocs de code (phase 3)
+
+- **Décision d'origine** : aucune.
+- **Nouvelle décision** : une seule commande par bloc de code, pour que le bouton copier ne copie qu'une commande.
