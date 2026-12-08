@@ -11,6 +11,7 @@ An existing project keeps its Python version, tools and structure unless I ask t
 
 - Use `uv` for everything: `uv add`, `uv run`, `uv sync`. Never call `pip`.
 - Use Python 3.15 for a new project. If a required library does not support it, use the previous stable version and write the reason in the project's `CLAUDE.md`.
+- If `uv` does not offer the final release of this version, update `uv` first. Never use a pre-release.
 - Configure `ruff` and `pyright` in `pyproject.toml`:
 
 ```toml
@@ -84,6 +85,7 @@ def send_invoice(recipient: Email, invoice: Invoice) -> None: ...
 ## Data
 
 - Use Polars. Use pandas only when a library requires it, and convert at that boundary.
+- Add `numpy` to the development dependencies of a project that uses Polars. The types of Polars refer to it, and strict `pyright` reports errors without it.
 - Build pipelines with lazy frames (`scan_*`, `lazy`) and call `collect` once, at the end.
 
 ## Tests
