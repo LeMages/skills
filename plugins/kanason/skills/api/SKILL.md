@@ -1,13 +1,31 @@
 ---
 name: api
-description: My common format for responses and errors between services and frontends, with retCode and retMsg. Use before creating, changing or calling an API route, a Tauri command or a service, and when handling errors between a backend and a frontend.
+description: My API rules - separation between routes, business logic and SQL, and the common response and error format with retCode and retMsg. Use before creating, changing or calling an API route, a Tauri command or a service, and when handling errors between a backend and a frontend.
 ---
 
-# Responses and errors between services
+# APIs
 
-Every service I write answers in the same format, whatever its language. An existing API keeps its format unless I ask to change it. For an external API, convert its format at the boundary.
+An existing API keeps its structure and its format unless I ask to change them.
+
+## Layers
+
+A route function contains no business logic and no SQL. Each layer has its own folder, with one file per resource (`users`, `orders`):
+
+| Folder | Role | Example for `POST /users` |
+|---|---|---|
+| `routes/` | Read and validate the request, call one function, build the response | `create_user_route` |
+| `services/` | Apply the business rules, combine several operations, open transactions | `create_user`: refuse an email already used, then insert the user |
+| `repositories/` | Run the SQL, and nothing else | `insert_user`, `find_user_by_email` |
+
+- Calls go in one direction: `routes`, then `services`, then `repositories`. A layer never calls the one above it.
+- A route may call a repository function directly when there is no rule to apply, such as a simple read. Never create a service function that only forwards a call.
+- `services` and `repositories` know nothing about HTTP: no request, no status, no `retCode`. They return data or a typed error, converted to a response in one place.
+- Give one repository function one query, and name it after what it does: `insert_user`, `list_orders_by_user`.
+- Apply the same layers to Tauri commands, with `commands/` instead of `routes/`.
 
 ## Format
+
+Every service I write answers in the same format, whatever its language. For an external API, convert its format at the boundary.
 
 Success:
 
@@ -73,4 +91,5 @@ Error:
 
 ## Tests
 
+- Test the business rules on the service functions, without HTTP.
 - For each route, test one success and each error it can return, with its HTTP status and its `retCode`.

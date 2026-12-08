@@ -99,7 +99,7 @@ Deux limites à connaître :
 | `rust` | Outils, structure, validation, erreurs, tests | Automatique |
 | `vue` | Composants, formulaires, responsive, respect du wireframe | Automatique |
 | `sql` | Tables, migrations, requêtes, pour PostgreSQL et SQLite | Automatique |
-| `api` | Format commun des réponses et des erreurs entre services (`retCode`, `retMsg`) | Automatique |
+| `api` | Séparation des routes, de la logique et du SQL, format commun des réponses et des erreurs (`retCode`, `retMsg`) | Automatique |
 | `cadrage` | Produire une note de cadrage après discussion | Manuel |
 | `diagnostic` | Analyser un problème et proposer des options sans rien modifier | Manuel |
 | `livrer-phase` | Réaliser une phase d'une note, de la branche à la PR | Manuel |
